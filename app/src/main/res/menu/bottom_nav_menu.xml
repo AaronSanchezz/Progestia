@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_notas"
+        android:icon="@drawable/ic_notes"
+        android:title="Notas" />
+
+    <item
+        android:id="@+id/nav_tareas"
+        android:icon="@drawable/ic_tasks"
+        android:title="Tareas" />
+
+    <item
+        android:id="@+id/nav_calendario"
+        android:icon="@drawable/ic_calendar"
+        android:title="Calendario" />
+
+    <item
+        android:id="@+id/nav_habitos"
+        android:icon="@drawable/ic_habits"
+        android:title="Hábitos" />
+
+    <item
+        android:id="@+id/nav_pomodoro"
+        android:icon="@drawable/ic_pomodoro_timer"
+        android:title="Pomodoro" />
+
+</menu>
