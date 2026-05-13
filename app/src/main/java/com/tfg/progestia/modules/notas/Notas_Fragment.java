@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -24,16 +25,17 @@ public class Notas_Fragment extends Fragment {
     private Notas_Adapter adapter;
     private Notas_Controller controller;
     private FloatingActionButton fabAdd;
+    private TextView tvNotasVacias;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_notas, container, false);
 
-        // Pasamos el contexto al controlador para habilitar el DAO
         controller = new Notas_Controller(getContext());
 
         recyclerView = view.findViewById(R.id.rv_notas);
         fabAdd = view.findViewById(R.id.fab_add_nota);
+        tvNotasVacias = view.findViewById(R.id.tv_notas_vacias);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -52,7 +54,19 @@ public class Notas_Fragment extends Fragment {
         recyclerView.setAdapter(adapter);
         fabAdd.setOnClickListener(v -> mostrarDialogoNuevaNota());
 
+        comprobarNotasVacias();
+
         return view;
+    }
+
+    private void comprobarNotasVacias() {
+        if (controller.getNotas().isEmpty()) {
+            tvNotasVacias.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+        } else {
+            tvNotasVacias.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+        }
     }
 
     private void mostrarDialogoNuevaNota() {
@@ -82,6 +96,7 @@ public class Notas_Fragment extends Fragment {
                 controller.agregarNota(titulo, contenido, fechaActual);
                 adapter.notifyItemInserted(0);
                 recyclerView.scrollToPosition(0);
+                comprobarNotasVacias();
             } else {
                 Toast.makeText(getContext(), "La nota no puede estar vacía", Toast.LENGTH_SHORT).show();
             }
@@ -132,6 +147,7 @@ public class Notas_Fragment extends Fragment {
                 .setPositiveButton("Eliminar", (dialog, which) -> {
                     controller.eliminarNota(posicion);
                     adapter.notifyItemRemoved(posicion);
+                    comprobarNotasVacias();
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
