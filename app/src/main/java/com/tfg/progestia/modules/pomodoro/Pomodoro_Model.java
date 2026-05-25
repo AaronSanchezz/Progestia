@@ -1,5 +1,6 @@
 package com.tfg.progestia.modules.pomodoro;
 
+// Modelo de datos para la entidad de Sesiones Pomodoro
 public class Pomodoro_Model {
 
     private int id;

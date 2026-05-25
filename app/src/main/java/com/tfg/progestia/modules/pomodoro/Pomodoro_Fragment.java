@@ -28,6 +28,7 @@ public class Pomodoro_Fragment extends Fragment {
     private boolean timerCorriendo = false;
     private long tiempoRestante;
 
+    // Inicialización de la vista y configuración de eventos
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_pomodoro, container, false);
@@ -49,7 +50,7 @@ public class Pomodoro_Fragment extends Fragment {
                     int sesiones = Integer.parseInt(spSesiones.getSelectedItem().toString());
                     int focus = Integer.parseInt(spFocus.getSelectedItem().toString());
                     int descanso = Integer.parseInt(spDescanso.getSelectedItem().toString());
-                    // Pasamos getContext() para el DAO
+
                     controller = new Pomodoro_Controller(getContext(), sesiones, focus, descanso);
                     tiempoRestante = controller.getTiempoInicial();
                 }
@@ -58,11 +59,12 @@ public class Pomodoro_Fragment extends Fragment {
         });
 
         btnPause.setOnClickListener(v -> pausarTimer());
-        btnStop.setOnClickListener(v -> terminarPomodoro(false)); // Detención manual
+        btnStop.setOnClickListener(v -> terminarPomodoro(false));
 
         return view;
     }
 
+    // Configuración de los menús desplegables con las opciones de tiempo
     private void configurarSpinners() {
         Integer[] opcionesSesiones = {1, 2, 3, 4, 5};
         Integer[] opcionesFocus = {25, 30, 35, 40, 45, 50};
@@ -73,6 +75,7 @@ public class Pomodoro_Fragment extends Fragment {
         spDescanso.setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_dropdown_item, opcionesDescanso));
     }
 
+    // Inicia o reanuda la cuenta atrás del temporizador
     private void iniciarTimer() {
         countDownTimer = new CountDownTimer(tiempoRestante, 1000) {
             @Override
@@ -92,6 +95,7 @@ public class Pomodoro_Fragment extends Fragment {
         bloquearConfiguracion(true);
     }
 
+    // Detiene temporalmente la ejecución del temporizador
     private void pausarTimer() {
         if (countDownTimer != null) {
             countDownTimer.cancel();
@@ -99,6 +103,7 @@ public class Pomodoro_Fragment extends Fragment {
         }
     }
 
+    // Finaliza la sesión actual y restaura los valores por defecto
     private void terminarPomodoro(boolean guardadoExitoso) {
         pausarTimer();
         if (guardadoExitoso) {
@@ -111,6 +116,7 @@ public class Pomodoro_Fragment extends Fragment {
         bloquearConfiguracion(false);
     }
 
+    // Alterna lógicamente entre los periodos de concentración y descanso
     private void cambiarCiclo() {
         controller.alternarModo();
         if (controller.haTerminadoTodo()) {
@@ -123,6 +129,7 @@ public class Pomodoro_Fragment extends Fragment {
         }
     }
 
+    // Refresca los componentes visuales del temporizador y la barra de progreso
     private void actualizarInterfaz() {
         int minutos = (int) (tiempoRestante / 1000) / 60;
         int segundos = (int) (tiempoRestante / 1000) % 60;
@@ -134,6 +141,7 @@ public class Pomodoro_Fragment extends Fragment {
         }
     }
 
+    // Habilita o deshabilita los controles de configuración según el estado
     private void bloquearConfiguracion(boolean bloquear) {
         spSesiones.setEnabled(!bloquear);
         spFocus.setEnabled(!bloquear);

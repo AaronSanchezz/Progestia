@@ -4,12 +4,11 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-
 import com.tfg.progestia.common.database.AdmSqlite;
-
 import java.util.ArrayList;
 import java.util.List;
 
+// Clase de acceso a datos (DAO) para el registro histórico del Pomodoro
 public class Pomodoro_Dao {
     private AdmSqlite admin;
 
@@ -17,6 +16,7 @@ public class Pomodoro_Dao {
         this.admin = new AdmSqlite(context);
     }
 
+    // Persiste una sesión finalizada en la base de datos
     public long insertarSesion(Pomodoro_Model sesion) {
         SQLiteDatabase db = admin.getWritableDatabase();
         ContentValues valores = new ContentValues();
@@ -30,7 +30,7 @@ public class Pomodoro_Dao {
         return id;
     }
 
-
+    // Recupera el historial completo de sesiones ordenado descendentemente
     public List<Pomodoro_Model> listarHistorial() {
         List<Pomodoro_Model> historial = new ArrayList<>();
         SQLiteDatabase db = admin.getReadableDatabase();
@@ -44,7 +44,6 @@ public class Pomodoro_Dao {
                 s.setTiempoDescanso(cursor.getInt(2));
                 s.setFecha(cursor.getString(3));
 
-
                 historial.add(s);
             } while (cursor.moveToNext());
         }
@@ -53,6 +52,7 @@ public class Pomodoro_Dao {
         return historial;
     }
 
+    // Elimina un registro del historial a partir de su ID
     public int eliminarRegistro(int id) {
         SQLiteDatabase db = admin.getWritableDatabase();
         int cant = db.delete("sesiones_pomodoro", "id_sesion=?", new String[]{String.valueOf(id)});

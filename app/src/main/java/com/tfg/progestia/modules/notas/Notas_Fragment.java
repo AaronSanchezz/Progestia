@@ -27,6 +27,7 @@ public class Notas_Fragment extends Fragment {
     private FloatingActionButton fabAdd;
     private TextView tvNotasVacias;
 
+    // Inicialización de la vista del fragmento de Notas
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_notas, container, false);
@@ -59,6 +60,7 @@ public class Notas_Fragment extends Fragment {
         return view;
     }
 
+    // Comprueba si existen registros para alternar la visibilidad de la lista vacía
     private void comprobarNotasVacias() {
         if (controller.getNotas().isEmpty()) {
             tvNotasVacias.setVisibility(View.VISIBLE);
@@ -69,6 +71,7 @@ public class Notas_Fragment extends Fragment {
         }
     }
 
+    // Despliega el formulario para la creación de una nueva nota
     private void mostrarDialogoNuevaNota() {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle("Nueva Nota");
@@ -106,6 +109,7 @@ public class Notas_Fragment extends Fragment {
         builder.show();
     }
 
+    // Muestra el formulario para modificar una nota existente
     private void mostrarDialogoEditarNota(int posicion) {
         Notas_Model nota = controller.getNotas().get(posicion);
 
@@ -140,6 +144,7 @@ public class Notas_Fragment extends Fragment {
         builder.show();
     }
 
+    // Solicita confirmación antes de borrar una nota de la base de datos
     private void confirmarBorrado(int posicion) {
         new AlertDialog.Builder(getContext())
                 .setTitle("¿Eliminar nota?")

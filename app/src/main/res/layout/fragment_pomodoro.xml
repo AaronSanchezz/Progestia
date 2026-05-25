@@ -75,7 +75,7 @@
                 android:layout_margin="4dp"
                 android:layout_weight="1.2"
                 android:text="Terminar"
-                app:backgroundTint="#D32F2F"
+                app:backgroundTint="@color/blue_progestia"
                 app:cornerRadius="12dp" />
         </LinearLayout>
 

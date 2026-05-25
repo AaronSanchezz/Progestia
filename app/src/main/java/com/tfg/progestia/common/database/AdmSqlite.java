@@ -10,6 +10,7 @@ public class AdmSqlite extends SQLiteOpenHelper {
         super(context, "progestia.db", null, 2);
     }
 
+    // Creación de las tablas relacionales de la base de datos
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE categorias (" +
@@ -52,6 +53,7 @@ public class AdmSqlite extends SQLiteOpenHelper {
                 "fecha_realizacion TEXT)");
     }
 
+    // Actualización de la estructura de datos
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS tareas");
@@ -62,6 +64,7 @@ public class AdmSqlite extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+    // Habilita el control de claves foráneas
     @Override
     public void onOpen(SQLiteDatabase db) {
         super.onOpen(db);

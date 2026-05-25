@@ -8,6 +8,7 @@ import com.tfg.progestia.common.database.AdmSqlite;
 import java.util.ArrayList;
 import java.util.List;
 
+// Clase de acceso a datos (DAO) para las operaciones CRUD de categorías
 public class Categorias_Dao {
     private AdmSqlite admin;
 
@@ -15,6 +16,7 @@ public class Categorias_Dao {
         this.admin = new AdmSqlite(context);
     }
 
+    // Inserción de una nueva categoría en la base de datos
     public long insertarCategoria(Categorias_Model categoria) {
         SQLiteDatabase db = admin.getWritableDatabase();
         ContentValues valores = new ContentValues();
@@ -25,10 +27,12 @@ public class Categorias_Dao {
         return id;
     }
 
+    // Recuperación de todas las categorías almacenadas
     public List<Categorias_Model> listarCategorias() {
         List<Categorias_Model> lista = new ArrayList<>();
         SQLiteDatabase db = admin.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM categorias", null);
+
         if (cursor.moveToFirst()) {
             do {
                 Categorias_Model c = new Categorias_Model(
@@ -42,5 +46,13 @@ public class Categorias_Dao {
         cursor.close();
         db.close();
         return lista;
+    }
+
+    // Eliminación de una categoría vinculada por su nombre
+    public int eliminarCategoria(String nombreCategoria) {
+        SQLiteDatabase db = admin.getWritableDatabase();
+        int cant = db.delete("categorias", "nombre=?", new String[]{nombreCategoria});
+        db.close();
+        return cant;
     }
 }

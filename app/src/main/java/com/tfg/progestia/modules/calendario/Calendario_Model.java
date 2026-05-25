@@ -6,6 +6,7 @@ import com.tfg.progestia.modules.pomodoro.Pomodoro_Model;
 
 import java.util.List;
 
+// Modelo de datos unificado para la representación de eventos en el calendario
 public class Calendario_Model {
     private String fecha;
 

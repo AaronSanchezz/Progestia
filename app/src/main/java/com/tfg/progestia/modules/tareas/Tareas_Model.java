@@ -1,6 +1,8 @@
 package com.tfg.progestia.modules.tareas;
 
+// Modelo de datos para la entidad Tarea
 public class Tareas_Model {
+
     private int id_tarea;
     private String titulo;
     private String descripcion;

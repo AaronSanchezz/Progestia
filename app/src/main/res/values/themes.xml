@@ -1,35 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-
     <style name="Theme.Progestia" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-
-
         <item name="colorPrimary">@color/blue_progestia</item>
         <item name="colorPrimaryVariant">@color/accent_blue_dark</item>
         <item name="colorOnPrimary">@color/white</item>
-
-
         <item name="android:windowBackground">@color/background_dark</item>
-
-
         <item name="android:statusBarColor">@color/background_dark</item>
-
-
         <item name="colorSecondary">@color/blue_progestia</item>
         <item name="colorSurface">@color/surface_grey</item>
     </style>
 
-
     <style name="CalendarioProgestia" parent="Theme.AppCompat">
-
         <item name="android:textColorPrimary">@color/white</item>
-
         <item name="android:textColorSecondary">@color/white</item>
-
         <item name="android:textColorTertiary">@color/text_secondary</item>
-
         <item name="colorAccent">@color/blue_progestia</item>
-
         <item name="android:colorControlNormal">@color/white</item>
     </style>
-
 </resources>

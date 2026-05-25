@@ -1,5 +1,6 @@
 package com.tfg.progestia.modules.categorias;
 
+// Modelo de datos para la entidad Categoría
 public class Categorias_Model {
     private int id_categoria;
     private String nombre;

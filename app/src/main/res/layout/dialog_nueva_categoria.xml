@@ -53,42 +53,42 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#F44336" />
+                android:background="@color/cat_red" />
 
             <View
                 android:id="@+id/color_green"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#4CAF50" />
+                android:background="@color/cat_green" />
 
             <View
                 android:id="@+id/color_blue"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#2196F3" />
+                android:background="@color/cat_blue" />
 
             <View
                 android:id="@+id/color_yellow"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#FFEB3B" />
+                android:background="@color/cat_yellow" />
 
             <View
                 android:id="@+id/color_purple"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#9C27B0" />
+                android:background="@color/cat_purple" />
 
             <View
                 android:id="@+id/color_orange"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_margin="6dp"
-                android:background="#FF9800" />
+                android:background="@color/cat_orange" />
         </LinearLayout>
 
         <LinearLayout

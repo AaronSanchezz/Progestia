@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,7 +15,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Progestia">
 
-        <!-- Esta es la única Activity que queda. Es el motor de Progestia -->
         <activity
             android:name=".main.ProgestiaActivity"
             android:exported="true">
@@ -21,6 +23,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver android:name=".common.NotificationReceiver" android:exported="false" />
 
     </application>
 

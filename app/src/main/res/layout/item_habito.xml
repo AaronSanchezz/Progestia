@@ -4,6 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
     app:cardBackgroundColor="@color/surface_grey"
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
@@ -50,14 +53,12 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <ImageButton
+        <CheckBox
             android:id="@+id/btn_habito_check"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@android:color/transparent"
-            android:scaleType="centerInside"
-            android:src="@android:drawable/checkbox_on_background"
-            app:tint="@color/blue_progestia" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:buttonTint="@color/blue_progestia" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

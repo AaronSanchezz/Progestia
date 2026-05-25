@@ -1,5 +1,6 @@
 package com.tfg.progestia.modules.habitos;
 
+// Modelo de datos para la entidad Hábitos
 public class Habitos_Model {
     private int id_habito;
     private String titulo;

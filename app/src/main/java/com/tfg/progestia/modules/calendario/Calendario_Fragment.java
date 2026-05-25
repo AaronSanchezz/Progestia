@@ -33,6 +33,7 @@ public class Calendario_Fragment extends Fragment {
     private List<Tareas_Model> listaEventosDelDia;
     private String fechaActualSeleccionada;
 
+    // Inicialización de la vista del fragmento
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_calendario, container, false);
@@ -47,15 +48,14 @@ public class Calendario_Fragment extends Fragment {
 
         configurarRecyclerView();
 
-        // Cargar eventos del día de hoy al abrir el calendario por primera vez
+        // Carga inicial de datos basada en la fecha del sistema
         fechaActualSeleccionada = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date());
         cargarEventosPorFecha(fechaActualSeleccionada);
 
-        // Detectar cambios de día en el calendario
+        // Escuchador de selección de fechas en el componente CalendarView
         calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
             @Override
             public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
-                // Formateamos para que siempre tenga 2 dígitos (ej: 05/09/2026 en lugar de 5/9/2026)
                 fechaActualSeleccionada = String.format(Locale.getDefault(), "%02d/%02d/%04d", dayOfMonth, month + 1, year);
                 cargarEventosPorFecha(fechaActualSeleccionada);
             }
@@ -64,13 +64,13 @@ public class Calendario_Fragment extends Fragment {
         return view;
     }
 
+    // Configuración del adaptador y eventos del listado de tareas
     private void configurarRecyclerView() {
         rvEventos.setLayoutManager(new LinearLayoutManager(getContext()));
 
         adapter = new Tareas_Adapter(listaEventosDelDia, categoriasDao, new Tareas_Adapter.OnTareaClickListener() {
             @Override
             public void onTareaClick(int posicion) {
-                // De momento no hace nada al hacer clic normal
             }
 
             @Override
@@ -84,13 +84,13 @@ public class Calendario_Fragment extends Fragment {
 
             @Override
             public void onTareaLongClick(int posicion) {
-                // Podrías añadir lógica de borrado aquí si quieres
             }
         });
 
         rvEventos.setAdapter(adapter);
     }
 
+    // Consulta y actualización de la vista según la fecha seleccionada
     private void cargarEventosPorFecha(String fecha) {
         listaEventosDelDia.clear();
         listaEventosDelDia.addAll(tareasDao.obtenerTareasPorFecha(fecha));
@@ -103,7 +103,6 @@ public class Calendario_Fragment extends Fragment {
             rvEventos.setVisibility(View.VISIBLE);
         }
 
-        // Actualizamos las categorías por si se han creado nuevas
         adapter.actualizarCategoriasYDatos(listaEventosDelDia, categoriasDao.listarCategorias());
     }
 }
